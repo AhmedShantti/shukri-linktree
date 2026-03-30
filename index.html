@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shukri Filfil — CEO &amp; Brand Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+        rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        :root {
+            --neon: #D4FF00;
+            --neon-glow: rgba(212, 255, 0, 0.18);
+            --bg: #0A0A0A;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(212, 255, 0, 0.055);
+            --border: rgba(255, 255, 255, 0.07);
+            --border-hover: rgba(212, 255, 0, 0.42);
+            --gray-600: #2A2A2A;
+            --gray-400: #555;
+            --gray-200: #888;
+            --text-primary: #F0F0F0;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 18px;
+            --max-w: 480px;
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text-primary);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            cursor: none
+        }
+
+        @media(hover:none) {
+            body {
+                cursor: auto
+            }
+
+            .cursor-dot,
+            .cursor-ring {
+                display: none
+            }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        /* ── Cursor ── */
+        .cursor-dot,
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            will-change: transform
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--neon);
+            box-shadow: 0 0 10px var(--neon), 0 0 22px var(--neon);
+            transition: width .15s, height .15s, opacity .15s
+        }
+
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(212, 255, 0, .45);
+            transition: width .25s var(--ease), height .25s var(--ease), border-color .25s
+        }
+
+        body.ch .cursor-ring {
+            width: 56px;
+            height: 56px;
+            border-color: var(--neon);
+            background: rgba(212, 255, 0, .04)
+        }
+
+        body.ch .cursor-dot {
+            width: 4px;
+            height: 4px;
+            opacity: .5
+        }
+
+        /* ── Background ── */
+        .bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            animation: floatOrb 20s ease-in-out infinite
+        }
+
+        .orb-1 {
+            width: 520px;
+            height: 520px;
+            opacity: .2;
+            background: radial-gradient(circle, var(--neon) 0%, transparent 70%);
+            top: -220px;
+            left: -160px;
+            animation-duration: 24s
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            opacity: .13;
+            background: radial-gradient(circle, #80ff00 0%, transparent 70%);
+            bottom: -120px;
+            right: -130px;
+            animation-delay: -9s
+        }
+
+        .orb-3 {
+            width: 280px;
+            height: 280px;
+            opacity: .07;
+            background: radial-gradient(circle, #ccff00 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -5s;
+            animation-duration: 30s
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            33% {
+                transform: translate(38px, -48px) scale(1.07)
+            }
+
+            66% {
+                transform: translate(-28px, 28px) scale(.94)
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1)
+            }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(212, 255, 0, .022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 255, 0, .022) 1px, transparent 1px);
+            background-size: 52px 52px;
+            pointer-events: none
+        }
+
+        /* ── Layout ── */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 60px 24px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center
+        }
+
+        /* ── Reveal ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s var(--ease), transform .7s var(--ease);
+            transition-delay: var(--delay, 0s)
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* ── Profile ── */
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+            margin-bottom: 36px;
+            width: 100%
+        }
+
+        .logo-wrap {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px
+        }
+
+        .logo-glow {
+            position: absolute;
+            inset: -22px;
+            background: radial-gradient(circle, var(--neon-glow) 0%, transparent 68%);
+            border-radius: 50%;
+            animation: pulseGlow 3s ease-in-out infinite
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: .55;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.14)
+            }
+        }
+
+        .logo-icon {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 18px rgba(212, 255, 0, .55));
+            animation: logoFloat 5s ease-in-out infinite
+        }
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-7px)
+            }
+        }
+
+        .name {
+            width: 100%;
+            max-width: 340px;
+            /* fits nicely in the card */
+            height: auto;
+            /* maintains aspect ratio */
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(212, 255, 0, 0.18));
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 255, 0, .08);
+            border: 1px solid rgba(212, 255, 0, .2);
+            border-radius: 100px;
+            padding: 6px 18px;
+            font-size: .73rem;
+            font-weight: 600;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            color: var(--neon)
+        }
+
+        .role-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--neon);
+            box-shadow: 0 0 6px var(--neon);
+            animation: blink 2s ease-in-out infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .25
+            }
+        }
+
+        .tagline {
+            font-size: clamp(.93rem, 3vw, 1.08rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--gray-200);
+            line-height: 1.65;
+            max-width: 280px
+        }
+
+        /* ── Divider ── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 28px
+        }
+
+        .divider span {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent)
+        }
+
+        .divider-icon {
+            flex: none;
+            font-size: .68rem;
+            color: var(--neon);
+            opacity: .55
+        }
+
+        /* ── Link Cards ── */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%
+        }
+
+        .link-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: transform .35s var(--spring), background .3s, border-color .3s, box-shadow .35s;
+            overflow: hidden;
+            cursor: none
+        }
+
+        .link-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(ellipse at 5% 50%, var(--neon-glow) 0%, transparent 62%);
+            opacity: 0;
+            transition: opacity .4s;
+            pointer-events: none
+        }
+
+        .link-card:hover .link-glow {
+            opacity: 1
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px) scale(1.016);
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 0 0 1px rgba(212, 255, 0, .08), 0 10px 36px rgba(0, 0, 0, .65), 0 0 28px rgba(212, 255, 0, .11)
+        }
+
+        .link-card:active {
+            transform: translateY(-1px) scale(1.006)
+        }
+
+        .link-card:focus-visible {
+            outline: 2px solid var(--neon);
+            outline-offset: 3px
+        }
+
+        /* FA icon box */
+        .link-icon-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(212, 255, 0, .08);
+            border: 1px solid rgba(212, 255, 0, .13);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--neon);
+            font-size: 1.2rem;
+            transition: background .3s, box-shadow .3s, transform .3s var(--spring)
+        }
+
+        .link-card:hover .link-icon-wrap {
+            background: rgba(212, 255, 0, .16);
+            box-shadow: 0 0 18px rgba(212, 255, 0, .28);
+            transform: scale(1.12) rotate(-4deg)
+        }
+
+        .link-text {
+            flex: 1;
+            font-size: .95rem;
+            font-weight: 500;
+            letter-spacing: .01em;
+            transition: color .3s
+        }
+
+        .link-card:hover .link-text {
+            color: #fff
+        }
+
+        .link-arrow {
+            color: var(--gray-400);
+            font-size: .9rem;
+            transition: color .3s, transform .3s var(--spring)
+        }
+
+        .link-card:hover .link-arrow {
+            color: var(--neon);
+            transform: translate(2px, -2px)
+        }
+
+        /* ripple */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(212, 255, 0, .16);
+            transform: scale(0);
+            animation: rippleAnim .55s linear;
+            pointer-events: none
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0
+            }
+        }
+
+        /* ── Footer ── */
+        .footer {
+            margin-top: 48px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .footer-slogan {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            letter-spacing: .1em;
+            color: var(--neon);
+            opacity: .65;
+            text-transform: uppercase
+        }
+
+        .footer-copy {
+            font-size: .73rem;
+            color: var(--gray-400);
+            letter-spacing: .04em
+        }
+
+        /* ── Toast ── */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1a1a1a;
+            border: 1px solid rgba(212, 255, 0, .2);
+            border-radius: 100px;
+            padding: 10px 24px;
+            font-size: .82rem;
+            font-weight: 500;
+            color: var(--neon);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s, transform .3s var(--spring);
+            z-index: 1000;
+            white-space: nowrap;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, .6), 0 0 18px rgba(212, 255, 0, .1)
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        ::selection {
+            background: rgba(212, 255, 0, .22);
+            color: var(--neon)
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-600);
+            border-radius: 2px
+        }
+
+        @media(max-width:400px) {
+            .container {
+                padding: 48px 16px 36px
+            }
+
+            .logo-icon {
+                width: 74px;
+                height: 74px
+            }
+
+            .link-card {
+                padding: 13px 15px
+            }
+
+            .link-icon-wrap {
+                width: 40px;
+                height: 40px;
+                font-size: 1.05rem
+            }
+        }
+
+        @media(min-width:768px) {
+            .container {
+                padding: 72px 24px 56px
+            }
+
+            .link-card {
+                padding: 18px 24px
+            }
+        }
+
+        @media(min-width:1024px) {
+            :root {
+                --max-w: 520px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <div class="bg-canvas" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <main class="container">
+
+        <section class="profile" aria-label="Profile">
+            <div class="logo-wrap reveal" style="--delay:.1s">
+                <div class="logo-glow"></div>
+                <img src="/images/logo.png" alt="Shukri Filfil Logo" class="logo-icon" />
+            </div>
+            <img src="images/name.png" alt="Shukri Filfil" class="name reveal" style="--delay:.25s" />
+            <div class="role-badge reveal" style="--delay:.38s">
+                <span class="dot"></span><span>DIGITAL EXPERT &amp; ENTREPRENEUR</span>
+            </div>
+        </section>
+
+        <div class="divider reveal" style="--delay:.60s" aria-hidden="true">
+            <span></span><span class="divider-icon">✦</span><span></span>
+        </div>
+
+        <section class="links" aria-label="Links">
+
+            <a href="https://www.instagram.com/shukrips" target="_blank" rel="noopener" class="link-card reveal"
+                style="--delay:.68s">
+                <div class="link-icon-wrap"><i class="fa-brands fa-instagram"></i></div>
+                <span class="link-text">Instagram</span>
+                <div class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                <div class="link-glow"></div>
+            </a>
+
+            <a href="https://wa.me/+201100989499" target="_blank" rel="noopener" class="link-card reveal"
+                style="--delay:.92s">
+                <div class="link-icon-wrap"><i class="fa-brands fa-whatsapp"></i></div>
+                <span class="link-text">WhatsApp</span>
+                <div class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                <div class="link-glow"></div>
+            </a>
+
+
+            <a href="mailto:business@shukrifilfil.com" class="link-card reveal" style="--delay:1.00s"
+                data-copy="business@shukrifilfil.com">
+                <div class="link-icon-wrap"><i class="fa-solid fa-envelope"></i></div>
+                <span class="link-text">business@shukrifilfil.com</span>
+                <div class="link-arrow"><i class="fa-regular fa-copy"></i></div>
+                <div class="link-glow"></div>
+            </a>
+
+
+
+            <a href="https://www.tiktok.com/@shukrips?_r=1&_t=ZS-957Xw6KDoDE" target="_blank" rel="noopener"
+                class="link-card reveal" style="--delay:1.16s">
+                <div class="link-icon-wrap"><i class="fa-brands fa-tiktok"></i></div>
+                <span class="link-text">TikTok</span>
+                <div class="link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                <div class="link-glow"></div>
+            </a>
+
+        </section>
+
+        <footer class="footer reveal" style="--delay:1.28s">
+
+            <p class="footer-copy">&copy; 2026 Shukri Filfil. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // ── Custom Cursor
+        (function () {
+            const dot = document.getElementById('cursorDot');
+            const ring = document.getElementById('cursorRing');
+            if (!dot || !ring || window.matchMedia('(hover:none)').matches) return;
+            let mx = 0, my = 0, rx = 0, ry = 0;
+            document.addEventListener('mousemove', e => {
+                mx = e.clientX; my = e.clientY;
+                dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+            });
+            (function loop() {
+                rx += (mx - rx) * .12; ry += (my - ry) * .12;
+                ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+                requestAnimationFrame(loop);
+            })();
+            document.querySelectorAll('a,button').forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('ch'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('ch'));
+            });
+        })();
+
+        // ── Scroll Reveal
+        (function () {
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+                });
+            }, { threshold: .08 });
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        })();
+
+        // ── Ripple
+        (function () {
+            document.querySelectorAll('.link-card').forEach(card => {
+                card.addEventListener('click', function (e) {
+                    const r = document.createElement('span'); r.classList.add('ripple');
+                    const rect = card.getBoundingClientRect();
+                    const s = Math.max(rect.width, rect.height) * 1.2;
+                    r.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - rect.left - s / 2) + 'px;top:' + (e.clientY - rect.top - s / 2) + 'px;';
+                    card.appendChild(r); r.addEventListener('animationend', () => r.remove());
+                });
+            });
+        })();
+
+        // ── Copy to clipboard
+        (function () {
+            const toast = document.getElementById('toast');
+            let t;
+            function show(m) { clearTimeout(t); toast.textContent = '✓ ' + m; toast.classList.add('show'); t = setTimeout(() => toast.classList.remove('show'), 2500); }
+            document.querySelectorAll('[data-copy]').forEach(el => {
+                el.addEventListener('click', function (e) {
+                    const txt = el.dataset.copy; if (!txt) return; e.preventDefault();
+                    navigator.clipboard.writeText(txt).then(() => show('Email copied!')).catch(() => {
+                        const tmp = document.createElement('textarea');
+                        tmp.value = txt; tmp.style.cssText = 'position:fixed;opacity:0';
+                        document.body.appendChild(tmp); tmp.select();
+                        document.execCommand('copy'); document.body.removeChild(tmp);
+                        show('Email copied!');
+                    });
+                });
+            });
+        })();
+
+        // ── Reduced motion
+        if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+            document.querySelectorAll('.logo-icon,.orb,.logo-glow').forEach(el => el.style.animation = 'none');
+        }
+    </script>
+</body>
+
+</html>
